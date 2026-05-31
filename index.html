@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learn Web Coding</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap');
+
+    :root {
+      --cream: #fdf6e3;
+      --ink: #2c2c2c;
+      --blue: #3a6ea5;
+      --red: #c0392b;
+      --green: #27ae60;
+      --yellow: #f1c40f;
+      --rule: #b0c4de;
+      --shadow: rgba(0,0,0,0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Caveat', cursive;
+      background: #d6e4f0;
+      min-height: 100vh;
+      padding: 20px;
+      background-image:
+        radial-gradient(circle at 20% 50%, rgba(255,255,255,0.3) 0%, transparent 60%),
+        radial-gradient(circle at 80% 20%, rgba(255,255,255,0.2) 0%, transparent 50%);
+    }
+
+    h1.site-title {
+      text-align: center;
+      font-size: 2.6rem;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      border-bottom: 3px solid var(--ink);
+      display: inline-block;
+      padding-bottom: 4px;
+    }
+
+    .site-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .site-header p {
+      font-size: 1.2rem;
+      color: #555;
+      margin-top: 6px;
+    }
+
+    /* Tab Navigation */
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      font-family: 'Caveat', cursive;
+      font-size: 1.3rem;
+      font-weight: 700;
+      padding: 10px 28px;
+      border: 2.5px solid var(--ink);
+      background: var(--cream);
+      cursor: pointer;
+      border-radius: 6px;
+      transition: all 0.2s;
+      color: var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+      position: relative;
+    }
+
+    .tab-btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+
+    .tab-btn.active {
+      background: var(--ink);
+      color: var(--cream);
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    .tab-btn[data-tab="css"].active { background: var(--blue); border-color: var(--blue); }
+    .tab-btn[data-tab="js"].active  { background: var(--green); border-color: var(--green); }
+
+    /* Page */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* Notebook card */
+    .card {
+      background: var(--cream);
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      padding: 24px 28px;
+      margin-bottom: 24px;
+      box-shadow: 5px 5px 0 rgba(0,0,0,0.15);
+      position: relative;
+      /* lined paper effect */
+      background-image: repeating-linear-gradient(
+        transparent, transparent 27px, #d0dce8 28px
+      );
+      background-size: 100% 28px;
+    }
+
+    .card h2 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--ink);
+      background: var(--cream);
+      display: inline-block;
+      padding: 0 8px 0 0;
+      margin-bottom: 14px;
+      border-bottom: 2.5px solid var(--ink);
+      line-height: 28px;
+    }
+
+    .card h3 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--blue);
+      margin: 18px 0 8px;
+      background: var(--cream);
+      display: inline-block;
+      padding: 0 6px;
+      line-height: 28px;
+    }
+
+    .card p, .card li {
+      font-size: 1.2rem;
+      line-height: 28px;
+      color: var(--ink);
+      background: transparent;
+    }
+
+    .card ul { padding-left: 20px; }
+    .card ul li { margin-bottom: 2px; }
+
+    /* Two column layout */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 640px) { .two-col { grid-template-columns: 1fr; } }
+
+    /* Code blocks */
+    .code-box {
+      background: #1e1e2e;
+      color: #cdd6f4;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.82rem;
+      border-radius: 6px;
+      padding: 14px 16px;
+      margin: 10px 0;
+      border: 2px solid var(--ink);
+      overflow-x: auto;
+      line-height: 1.7;
+      white-space: pre;
+    }
+
+    .code-box .tag  { color: #89dceb; }
+    .code-box .attr { color: #f38ba8; }
+    .code-box .val  { color: #a6e3a1; }
+    .code-box .com  { color: #6c7086; font-style: italic; }
+    .code-box .sel  { color: #cba6f7; }
+    .code-box .prop { color: #89b4fa; }
+    .code-box .num  { color: #fab387; }
+    .code-box .kw   { color: #f38ba8; }
+    .code-box .fn   { color: #a6e3a1; }
+    .code-box .str  { color: #f9e2af; }
+
+    /* Tag table */
+    .tag-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 1.1rem;
+      margin-top: 10px;
+      background: transparent;
+    }
+
+    .tag-table th {
+      background: var(--ink);
+      color: var(--cream);
+      padding: 6px 12px;
+      text-align: left;
+      font-weight: 700;
+      border: 2px solid var(--ink);
+    }
+
+    .tag-table td {
+      padding: 5px 12px;
+      border: 1.5px solid #aaa;
+      background: rgba(253,246,227,0.85);
+      vertical-align: top;
+      line-height: 26px;
+    }
+
+    .tag-table td code {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.8rem;
+      background: #e8e0d0;
+      padding: 1px 5px;
+      border-radius: 3px;
+      color: var(--red);
+    }
+
+    .tag-table tr:nth-child(even) td { background: rgba(240,235,220,0.9); }
+
+    /* Output box */
+    .output-box {
+      border: 2.5px solid var(--ink);
+      border-radius: 6px;
+      padding: 14px 18px;
+      background: white;
+      font-family: Arial, sans-serif;
+      font-size: 0.95rem;
+      min-height: 60px;
+      line-height: 1.6;
+      box-shadow: inset 2px 2px 6px rgba(0,0,0,0.07);
+    }
+
+    /* Try-it playground */
+    .playground {
+      background: #f0f4f8;
+      border: 2px dashed var(--ink);
+      border-radius: 8px;
+      padding: 20px;
+      margin-top: 10px;
+    }
+
+    .playground label {
+      font-size: 1.2rem;
+      font-weight: 700;
+      display: block;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    .playground textarea {
+      width: 100%;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.82rem;
+      padding: 12px;
+      border: 2px solid var(--ink);
+      border-radius: 6px;
+      background: #1e1e2e;
+      color: #cdd6f4;
+      resize: vertical;
+      min-height: 130px;
+      line-height: 1.6;
+    }
+
+    .run-btn {
+      font-family: 'Caveat', cursive;
+      font-size: 1.3rem;
+      font-weight: 700;
+      padding: 9px 28px;
+      background: var(--green);
+      border: 2.5px solid var(--ink);
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 12px;
+      box-shadow: 3px 3px 0 var(--ink);
+      transition: all 0.15s;
+      color: white;
+    }
+
+    .run-btn:hover { transform: translate(-1px,-1px); box-shadow: 4px 4px 0 var(--ink); }
+    .run-btn:active { transform: translate(2px,2px); box-shadow: 1px 1px 0 var(--ink); }
+
+    .preview-frame {
+      width: 100%;
+      min-height: 120px;
+      border: 2.5px solid var(--ink);
+      border-radius: 6px;
+      background: white;
+      margin-top: 12px;
+    }
+
+    /* Star callout */
+    .callout {
+      text-align: center;
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-top: 10px;
+      color: var(--ink);
+      padding: 8px;
+      background: var(--cream);
+      border-radius: 4px;
+    }
+
+    .callout::before, .callout::after { content: " ✱ "; color: var(--blue); }
+
+    /* Tip box */
+    .tip-box {
+      border: 2px solid var(--ink);
+      border-radius: 6px;
+      padding: 12px 16px;
+      background: rgba(241,196,15,0.18);
+      margin: 12px 0;
+      font-size: 1.1rem;
+      line-height: 28px;
+    }
+
+    .tip-box strong { color: var(--red); font-size: 1.2rem; }
+
+    /* Steps */
+    .steps { list-style: none; padding: 0; }
+    .steps li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 8px;
+      font-size: 1.2rem;
+      line-height: 28px;
+      background: var(--cream);
+      padding: 0 4px;
+    }
+
+    .step-num {
+      min-width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Section divider */
+    .divider {
+      border: none;
+      border-top: 2.5px solid var(--ink);
+      margin: 20px 0;
+    }
+
+    /* Max width container */
+    .container { max-width: 900px; margin: 0 auto; }
+
+    /* Color swatches for CSS demo */
+    .swatch-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 8px 0; }
+    .swatch {
+      width: 44px; height: 44px;
+      border-radius: 6px;
+      border: 2px solid var(--ink);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.7rem; font-family: 'Space Mono', monospace;
+      font-weight: 700;
+    }
+
+    /* Quiz */
+    .quiz-q {
+      background: var(--cream);
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      box-shadow: 3px 3px 0 rgba(0,0,0,0.1);
+    }
+
+    .quiz-q p { font-size: 1.2rem; font-weight: 600; margin-bottom: 10px; background: var(--cream); }
+
+    .quiz-options { display: flex; flex-direction: column; gap: 6px; }
+
+    .quiz-opt {
+      font-family: 'Caveat', cursive;
+      font-size: 1.1rem;
+      padding: 7px 14px;
+      border: 2px solid var(--ink);
+      border-radius: 5px;
+      background: white;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s;
+      box-shadow: 2px 2px 0 rgba(0,0,0,0.1);
+    }
+
+    .quiz-opt:hover { transform: translateX(3px); }
+    .quiz-opt.correct { background: #d4efdf; border-color: var(--green); }
+    .quiz-opt.wrong   { background: #fadbd8; border-color: var(--red); }
+
+    .quiz-feedback {
+      font-size: 1.1rem;
+      margin-top: 8px;
+      padding: 6px 12px;
+      border-radius: 5px;
+      display: none;
+    }
+
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.ok   { background: #d4efdf; color: #1e8449; border: 1.5px solid var(--green); }
+    .quiz-feedback.no   { background: #fadbd8; color: #922b21; border: 1.5px solid var(--red); }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="site-header">
+    <h1 class="site-title">Learn Web Coding</h1>
+    <p>HTML &nbsp;·&nbsp; CSS &nbsp;·&nbsp; JavaScript</p>
+    <p style="margin-top:8px; font-size:1.1rem; color:#3a6ea5; font-weight:700;">
+      ✏️ Tutor: <span style="text-decoration:underline;">NEMBO PRINCELY</span>
+    </p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="html" onclick="switchTab('html')">📄 HTML</button>
+    <button class="tab-btn" data-tab="css"  onclick="switchTab('css')">🎨 CSS</button>
+    <button class="tab-btn" data-tab="js"   onclick="switchTab('js')">⚡ JavaScript</button>
+    <button class="tab-btn" data-tab="quiz" onclick="switchTab('quiz')">🧠 Quiz</button>
+    <button class="tab-btn" data-tab="playground" onclick="switchTab('playground')">🛠️ Sandbox</button>
+  </div>
+
+  <!-- ===== HTML PAGE ===== -->
+  <div class="page active" id="page-html">
+
+    <div class="card">
+      <h2>What is HTML?</h2>
+      <p>HTML = <strong>H</strong>yper<strong>T</strong>ext <strong>M</strong>arkup <strong>L</strong>anguage</p>
+      <p style="margin-top:6px;">It is the standard language used to create the <strong>structure</strong> of web pages.</p>
+      <hr class="divider">
+      <h3>How it works</h3>
+      <ol class="steps">
+        <li><span class="step-num">1</span> You write HTML using <strong>tags</strong> to describe the structure.</li>
+        <li><span class="step-num">2</span> A web browser reads the HTML file.</li>
+        <li><span class="step-num">3</span> The browser interprets the tags and displays the content.</li>
+        <li><span class="step-num">4</span> Everyone sees the same webpage!</li>
+      </ol>
+      <div class="callout">HTML is the foundation of every website.</div>
+    </div>
+
+    <div class="card">
+      <h2>Basic Structure</h2>
+      <div class="two-col">
+        <div>
+          <p style="margin-bottom:8px;">Every HTML page looks like this:</p>
+          <div class="code-box"><span class="com">&lt;!-- Every HTML file starts here --&gt;</span>
+<span class="tag">&lt;!DOCTYPE html&gt;</span>
+<span class="tag">&lt;html&gt;</span>
+  <span class="tag">&lt;head&gt;</span>
+    <span class="tag">&lt;title&gt;</span>Page Title<span class="tag">&lt;/title&gt;</span>
+  <span class="tag">&lt;/head&gt;</span>
+  <span class="tag">&lt;body&gt;</span>
+    <span class="com">&lt;!-- Content goes here --&gt;</span>
+  <span class="tag">&lt;/body&gt;</span>
+<span class="tag">&lt;/html&gt;</span></div>
+        </div>
+        <div>
+          <table class="tag-table">
+            <tr><th>Tag</th><th>Purpose</th></tr>
+            <tr><td><code>&lt;html&gt;</code></td><td>Root element</td></tr>
+            <tr><td><code>&lt;head&gt;</code></td><td>Meta information</td></tr>
+            <tr><td><code>&lt;title&gt;</code></td><td>Browser tab title</td></tr>
+            <tr><td><code>&lt;body&gt;</code></td><td>Visible content</td></tr>
+          </table>
+          <div class="tip-box" style="margin-top:12px;">
+            <strong>💡 Tip:</strong> Always close your tags!<br>
+            ✅ <code style="font-family:monospace;">&lt;p&gt;Text&lt;/p&gt;</code><br>
+            ❌ <code style="font-family:monospace;">&lt;p&gt;Text</code>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Common Tags</h2>
+      <table class="tag-table">
+        <tr><th>Tag</th><th>Description</th><th>Example</th></tr>
+        <tr><td><code>&lt;h1&gt;–&lt;h6&gt;</code></td><td>Headings (big → small)</td><td><code>&lt;h1&gt;Big Title&lt;/h1&gt;</code></td></tr>
+        <tr><td><code>&lt;p&gt;</code></td><td>Paragraph</td><td><code>&lt;p&gt;Hello!&lt;/p&gt;</code></td></tr>
+        <tr><td><code>&lt;a&gt;</code></td><td>Hyperlink</td><td><code>&lt;a href="url"&gt;Click&lt;/a&gt;</code></td></tr>
+        <tr><td><code>&lt;img&gt;</code></td><td>Image</td><td><code>&lt;img src="pic.jpg" alt="Photo"&gt;</code></td></tr>
+        <tr><td><code>&lt;ul&gt; / &lt;ol&gt;</code></td><td>Lists (bullet / numbered)</td><td><code>&lt;ul&gt;&lt;li&gt;Item&lt;/li&gt;&lt;/ul&gt;</code></td></tr>
+        <tr><td><code>&lt;div&gt;</code></td><td>Container / section</td><td><code>&lt;div&gt;Content&lt;/div&gt;</code></td></tr>
+        <tr><td><code>&lt;span&gt;</code></td><td>Inline container</td><td><code>&lt;span&gt;Word&lt;/span&gt;</code></td></tr>
+        <tr><td><code>&lt;br&gt;</code></td><td>Line break</td><td><code>Line 1&lt;br&gt;Line 2</code></td></tr>
+        <tr><td><code>&lt;strong&gt;</code></td><td><strong>Bold</strong> (important)</td><td><code>&lt;strong&gt;Bold&lt;/strong&gt;</code></td></tr>
+        <tr><td><code>&lt;em&gt;</code></td><td><em>Italic</em> (emphasis)</td><td><code>&lt;em&gt;Italic&lt;/em&gt;</code></td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>Try It — Your First Page</h2>
+      <p>Edit the code below and click <strong>▶ Run</strong> to see the result!</p>
+      <div class="playground">
+        <label>✏️ HTML Code</label>
+        <textarea id="html-try">&lt;h1&gt;Hello, World!&lt;/h1&gt;
+&lt;p&gt;Welcome to my first webpage.&lt;/p&gt;
+&lt;a href="https://example.com"&gt;Visit Example&lt;/a&gt;</textarea>
+        <button class="run-btn" onclick="runHTML()">▶ Run</button>
+        <iframe id="html-preview" class="preview-frame"></iframe>
+      </div>
+    </div>
+
+  </div><!-- end html page -->
+
+  <!-- ===== CSS PAGE ===== -->
+  <div class="page" id="page-css">
+
+    <div class="card">
+      <h2>What is CSS?</h2>
+      <p>CSS = <strong>C</strong>ascading <strong>S</strong>tyle <strong>S</strong>heets</p>
+      <p style="margin-top:6px;">CSS controls the <strong>look and feel</strong> of your HTML: colors, fonts, sizes, spacing, and layout.</p>
+      <div class="tip-box" style="margin-top:14px;">
+        <strong>HTML</strong> = the skeleton &nbsp;|&nbsp; <strong>CSS</strong> = the clothes &nbsp;|&nbsp; <strong>JS</strong> = the movement
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>CSS Syntax</h2>
+      <div class="two-col">
+        <div>
+          <div class="code-box"><span class="sel">selector</span> {
+  <span class="prop">property</span>: <span class="num">value</span>;
+}
+
+<span class="com">/* Example */</span>
+<span class="sel">h1</span> {
+  <span class="prop">color</span>: <span class="str">blue</span>;
+  <span class="prop">font-size</span>: <span class="num">32px</span>;
+}
+
+<span class="sel">p</span> {
+  <span class="prop">color</span>: <span class="str">gray</span>;
+  <span class="prop">font-family</span>: <span class="str">Arial</span>;
+}</div>
+        </div>
+        <div>
+          <h3>3 Ways to Add CSS</h3>
+          <p><strong>1. Inline</strong> — inside a tag:</p>
+          <div class="code-box"><span class="tag">&lt;p</span> <span class="attr">style</span>=<span class="val">"color:red"</span><span class="tag">&gt;</span>Red<span class="tag">&lt;/p&gt;</span></div>
+          <p><strong>2. Internal</strong> — in &lt;head&gt;:</p>
+          <div class="code-box"><span class="tag">&lt;style&gt;</span>
+  <span class="sel">p</span> { <span class="prop">color</span>: <span class="str">red</span>; }
+<span class="tag">&lt;/style&gt;</span></div>
+          <p><strong>3. External</strong> — separate file:</p>
+          <div class="code-box"><span class="tag">&lt;link</span> <span class="attr">rel</span>=<span class="val">"stylesheet"</span>
+      <span class="attr">href</span>=<span class="val">"style.css"</span><span class="tag">&gt;</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Common CSS Properties</h2>
+      <table class="tag-table">
+        <tr><th>Property</th><th>What it does</th><th>Example</th></tr>
+        <tr><td><code>color</code></td><td>Text color</td><td><code>color: red;</code></td></tr>
+        <tr><td><code>background-color</code></td><td>Background color</td><td><code>background-color: yellow;</code></td></tr>
+        <tr><td><code>font-size</code></td><td>Text size</td><td><code>font-size: 20px;</code></td></tr>
+        <tr><td><code>font-family</code></td><td>Font type</td><td><code>font-family: Arial;</code></td></tr>
+        <tr><td><code>font-weight</code></td><td>Bold / normal</td><td><code>font-weight: bold;</code></td></tr>
+        <tr><td><code>text-align</code></td><td>Align text</td><td><code>text-align: center;</code></td></tr>
+        <tr><td><code>margin</code></td><td>Space outside element</td><td><code>margin: 10px;</code></td></tr>
+        <tr><td><code>padding</code></td><td>Space inside element</td><td><code>padding: 10px;</code></td></tr>
+        <tr><td><code>border</code></td><td>Add a border</td><td><code>border: 2px solid black;</code></td></tr>
+        <tr><td><code>width / height</code></td><td>Size of element</td><td><code>width: 200px;</code></td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>Selectors</h2>
+      <table class="tag-table">
+        <tr><th>Selector</th><th>Targets</th><th>Example</th></tr>
+        <tr><td><code>tag</code></td><td>All that tag</td><td><code>p { }</code></td></tr>
+        <tr><td><code>.class</code></td><td>Elements with that class</td><td><code>.note { }</code></td></tr>
+        <tr><td><code>#id</code></td><td>One specific element</td><td><code>#header { }</code></td></tr>
+        <tr><td><code>*</code></td><td>Everything</td><td><code>* { margin: 0; }</code></td></tr>
+      </table>
+      <div class="tip-box" style="margin-top:12px;">
+        <strong>💡 Rule:</strong> Use <code>class</code> for styling many elements. Use <code>id</code> for unique elements.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Try It — Style a Page</h2>
+      <div class="playground">
+        <label>✏️ HTML + CSS Code</label>
+        <textarea id="css-try">&lt;style&gt;
+  h1 { color: blue; text-align: center; }
+  p  { color: gray; font-size: 18px; }
+  .box {
+    background-color: lightyellow;
+    border: 2px solid orange;
+    padding: 12px;
+    border-radius: 8px;
+  }
+&lt;/style&gt;
+
+&lt;h1&gt;Styled Page!&lt;/h1&gt;
+&lt;p&gt;This paragraph is styled with CSS.&lt;/p&gt;
+&lt;div class="box"&gt;I am a styled box!&lt;/div&gt;</textarea>
+        <button class="run-btn" onclick="runCSS()">▶ Run</button>
+        <iframe id="css-preview" class="preview-frame"></iframe>
+      </div>
+    </div>
+
+  </div><!-- end css page -->
+
+  <!-- ===== JAVASCRIPT PAGE ===== -->
+  <div class="page" id="page-js">
+
+    <div class="card">
+      <h2>What is JavaScript?</h2>
+      <p>JavaScript makes web pages <strong>interactive</strong> and <strong>dynamic</strong>.</p>
+      <hr class="divider">
+      <ol class="steps">
+        <li><span class="step-num">1</span> HTML creates the <strong>structure</strong>.</li>
+        <li><span class="step-num">2</span> CSS adds the <strong>style</strong>.</li>
+        <li><span class="step-num">3</span> JavaScript adds the <strong>behaviour</strong>.</li>
+      </ol>
+      <div class="callout">JS runs inside the browser — no install needed!</div>
+    </div>
+
+    <div class="card">
+      <h2>JS Basics</h2>
+      <div class="two-col">
+        <div>
+          <h3>Variables</h3>
+          <div class="code-box"><span class="kw">let</span>   name = <span class="str">"Alice"</span>;  <span class="com">// can change</span>
+<span class="kw">const</span> age  = <span class="num">25</span>;       <span class="com">// cannot change</span>
+<span class="kw">var</span>   city = <span class="str">"Paris"</span>; <span class="com">// old style</span></div>
+          <h3>Output</h3>
+          <div class="code-box"><span class="fn">console</span>.<span class="fn">log</span>(<span class="str">"Hello!"</span>);
+<span class="fn">alert</span>(<span class="str">"Hello!"</span>);
+document.<span class="fn">write</span>(<span class="str">"Hello!"</span>);</div>
+        </div>
+        <div>
+          <h3>Data Types</h3>
+          <table class="tag-table">
+            <tr><th>Type</th><th>Example</th></tr>
+            <tr><td>String</td><td><code>"Hello"</code></td></tr>
+            <tr><td>Number</td><td><code>42</code></td></tr>
+            <tr><td>Boolean</td><td><code>true / false</code></td></tr>
+            <tr><td>Array</td><td><code>[1, 2, 3]</code></td></tr>
+            <tr><td>Object</td><td><code>{name: "Al"}</code></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Conditions &amp; Loops</h2>
+      <div class="two-col">
+        <div>
+          <h3>If / Else</h3>
+          <div class="code-box"><span class="kw">let</span> age = <span class="num">18</span>;
+
+<span class="kw">if</span> (age >= <span class="num">18</span>) {
+  <span class="fn">alert</span>(<span class="str">"Adult"</span>);
+} <span class="kw">else</span> {
+  <span class="fn">alert</span>(<span class="str">"Minor"</span>);
+}</div>
+        </div>
+        <div>
+          <h3>For Loop</h3>
+          <div class="code-box"><span class="kw">for</span> (<span class="kw">let</span> i = <span class="num">1</span>; i <= <span class="num">5</span>; i++) {
+  <span class="fn">console</span>.<span class="fn">log</span>(i);
+}
+<span class="com">// prints 1, 2, 3, 4, 5</span></div>
+          <h3>While Loop</h3>
+          <div class="code-box"><span class="kw">let</span> x = <span class="num">0</span>;
+<span class="kw">while</span> (x < <span class="num">3</span>) {
+  <span class="fn">console</span>.<span class="fn">log</span>(x);
+  x++;
+}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Functions</h2>
+      <div class="code-box"><span class="com">// Define a function</span>
+<span class="kw">function</span> <span class="fn">greet</span>(name) {
+  <span class="kw">return</span> <span class="str">"Hello, "</span> + name + <span class="str">"!"</span>;
+}
+
+<span class="com">// Call the function</span>
+<span class="fn">console</span>.<span class="fn">log</span>( <span class="fn">greet</span>(<span class="str">"Alice"</span>) );  <span class="com">// → Hello, Alice!</span>
+<span class="fn">console</span>.<span class="fn">log</span>( <span class="fn">greet</span>(<span class="str">"Bob"</span>) );    <span class="com">// → Hello, Bob!</span></div>
+      <div class="tip-box">
+        <strong>💡 Tip:</strong> Functions let you reuse code. Write once, use many times!
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>DOM — Change the Page</h2>
+      <p>The DOM (Document Object Model) lets JavaScript read and change your HTML.</p>
+      <div class="code-box"><span class="com">// HTML: &lt;p id="msg"&gt;Original text&lt;/p&gt;</span>
+<span class="com">//       &lt;button onclick="change()"&gt;Click me&lt;/button&gt;</span>
+
+<span class="kw">function</span> <span class="fn">change</span>() {
+  document.<span class="fn">getElementById</span>(<span class="str">"msg"</span>)
+    .innerHTML = <span class="str">"Text was changed! 🎉"</span>;
+}</div>
+    </div>
+
+    <div class="card">
+      <h2>Try It — Interactive Page</h2>
+      <div class="playground">
+        <label>✏️ HTML + JS Code</label>
+        <textarea id="js-try">&lt;h2 id="msg"&gt;Click the button!&lt;/h2&gt;
+
+&lt;button onclick="changeText()"&gt;
+  Click Me
+&lt;/button&gt;
+
+&lt;button onclick="changeColor()"&gt;
+  Change Color
+&lt;/button&gt;
+
+&lt;script&gt;
+  function changeText() {
+    document.getElementById("msg").innerHTML
+      = "You clicked! 🎉";
+  }
+  function changeColor() {
+    document.body.style.background
+      = "#" + Math.floor(Math.random()*0xffffff)
+              .toString(16).padStart(6,"0");
+  }
+&lt;/script&gt;</textarea>
+        <button class="run-btn" onclick="runJS()">▶ Run</button>
+        <iframe id="js-preview" class="preview-frame"></iframe>
+      </div>
+    </div>
+
+  </div><!-- end js page -->
+
+  <!-- ===== QUIZ PAGE ===== -->
+  <div class="page" id="page-quiz">
+    <div class="card">
+      <h2>🧠 Quick Quiz</h2>
+      <p style="margin-bottom:16px;">Test what you've learned! Click an answer.</p>
+
+      <div id="quiz-container"></div>
+
+      <button class="run-btn" onclick="resetQuiz()" style="background:var(--blue); margin-top:8px;">🔄 Reset Quiz</button>
+    </div>
+  </div>
+
+  <!-- ===== SANDBOX PAGE ===== -->
+  <div class="page" id="page-playground">
+    <div class="card">
+      <h2>🛠️ Free Sandbox</h2>
+      <p>Write any HTML, CSS and JavaScript and see it live!</p>
+      <div class="playground" style="margin-top:14px;">
+        <label>✏️ Your Code (HTML + CSS + JS)</label>
+        <textarea id="sandbox-code" style="min-height:200px;">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;style&gt;
+    body { font-family: Arial; padding: 20px; background: #f0f8ff; }
+    h1   { color: darkblue; }
+    button { padding: 10px 20px; font-size: 16px;
+             background: coral; border: none;
+             border-radius: 5px; cursor: pointer; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;My First Page&lt;/h1&gt;
+  &lt;p&gt;Edit this code and press Run!&lt;/p&gt;
+  &lt;button onclick="alert('Hello!')"&gt;Say Hello&lt;/button&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+        <button class="run-btn" onclick="runSandbox()">▶ Run</button>
+        <iframe id="sandbox-preview" class="preview-frame" style="min-height:200px;"></iframe>
+      </div>
+      <div class="tip-box" style="margin-top:14px;">
+        <strong>💡 Tips:</strong><br>
+        • Use &lt;style&gt;…&lt;/style&gt; for CSS<br>
+        • Use &lt;script&gt;…&lt;/script&gt; for JavaScript<br>
+        • Changes only apply when you click ▶ Run
+      </div>
+    </div>
+  </div>
+
+</div><!-- end container -->
+
+<footer style="text-align:center; padding:24px 10px 16px; font-family:'Caveat',cursive; font-size:1.2rem; color:#555;">
+  <span style="border-top:2px solid #2c2c2c; padding-top:8px; display:inline-block;">
+    Designed &amp; Taught by &nbsp;<strong style="color:#3a6ea5; font-size:1.4rem;">NEMBO PRINCELY</strong>
+    &nbsp;✱&nbsp; Learn · Build · Grow
+  </span>
+</footer>
+
+<script>
+  // ── Tab switching ──────────────────────────────────────────
+  function switchTab(tab) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('page-' + tab).classList.add('active');
+    document.querySelector('[data-tab="' + tab + '"]').classList.add('active');
+  }
+
+  // ── Try-it runners ────────────────────────────────────────
+  function runIframe(id, html) {
+    const f = document.getElementById(id);
+    f.srcdoc = html;
+    f.style.height = '160px';
+  }
+
+  function runHTML() {
+    runIframe('html-preview', document.getElementById('html-try').value);
+  }
+  function runCSS() {
+    runIframe('css-preview', document.getElementById('css-try').value);
+  }
+  function runJS() {
+    runIframe('js-preview', document.getElementById('js-try').value);
+  }
+  function runSandbox() {
+    const f = document.getElementById('sandbox-preview');
+    f.srcdoc = document.getElementById('sandbox-code').value;
+    f.style.height = '240px';
+  }
+
+  // ── Quiz ──────────────────────────────────────────────────
+  const questions = [
+    {
+      q: "What does HTML stand for?",
+      options: ["Hyper Text Markup Language","High Tech Modern Language","Hyperlink and Text Management Language","Home Tool Markup Language"],
+      answer: 0
+    },
+    {
+      q: "Which tag creates the biggest heading?",
+      options: ["&lt;h6&gt;","&lt;heading&gt;","&lt;h1&gt;","&lt;big&gt;"],
+      answer: 2
+    },
+    {
+      q: "Which CSS property changes text color?",
+      options: ["text-color","font-color","color","background"],
+      answer: 2
+    },
+    {
+      q: "How do you add a comment in HTML?",
+      options: ["// comment","/* comment */","&lt;!-- comment --&gt;","# comment"],
+      answer: 2
+    },
+    {
+      q: "Which tag is used to create a hyperlink?",
+      options: ["&lt;link&gt;","&lt;a&gt;","&lt;href&gt;","&lt;url&gt;"],
+      answer: 1
+    },
+    {
+      q: "In JavaScript, which keyword declares a variable that cannot change?",
+      options: ["var","let","const","fixed"],
+      answer: 2
+    },
+    {
+      q: "Which HTML tag adds an image?",
+      options: ["&lt;pic&gt;","&lt;image&gt;","&lt;img&gt;","&lt;photo&gt;"],
+      answer: 2
+    },
+    {
+      q: "Which CSS selector targets elements with class='note'?",
+      options: ["#note","note","*note",".note"],
+      answer: 3
+    }
+  ];
+
+  function buildQuiz() {
+    const c = document.getElementById('quiz-container');
+    c.innerHTML = '';
+    questions.forEach((q, i) => {
+      const div = document.createElement('div');
+      div.className = 'quiz-q';
+      div.innerHTML = `
+        <p>Q${i+1}. ${q.q}</p>
+        <div class="quiz-options">
+          ${q.options.map((o, j) =>
+            `<button class="quiz-opt" onclick="checkAnswer(${i},${j})" id="q${i}o${j}">${o}</button>`
+          ).join('')}
+        </div>
+        <div class="quiz-feedback" id="feedback-${i}"></div>
+      `;
+      c.appendChild(div);
+    });
+  }
+
+  function checkAnswer(qi, oi) {
+    const q = questions[qi];
+    // Disable all options for this question
+    for (let j = 0; j < q.options.length; j++) {
+      const btn = document.getElementById(`q${qi}o${j}`);
+      btn.disabled = true;
+      if (j === q.answer) btn.classList.add('correct');
+      else if (j === oi && j !== q.answer) btn.classList.add('wrong');
+    }
+    const fb = document.getElementById(`feedback-${qi}`);
+    if (oi === q.answer) {
+      fb.textContent = '✅ Correct! Great job!';
+      fb.className = 'quiz-feedback show ok';
+    } else {
+      fb.textContent = '❌ Not quite. The correct answer is highlighted in green.';
+      fb.className = 'quiz-feedback show no';
+    }
+  }
+
+  function resetQuiz() { buildQuiz(); }
+
+  buildQuiz();
+
+  // Auto-run previews on load
+  window.addEventListener('load', () => {
+    runHTML(); runCSS(); runJS();
+  });
+</script>
+</body>
+</html>
